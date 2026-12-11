@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1557c0">
+<title>MORTET BAC2027 | MORTET MORTET BAC2027 | علوم تجريبية</title>
+<style>
+:root{--b:#1557c0;--bg:#f3f6fb;--card:#fff;--ink:#17243a;--muted:#6c7789;--line:#e3e9f2;--green:#168653}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#1049a8,#2878e8);color:white;padding:22px 18px 30px;border-radius:0 0 25px 25px}
+.head{display:flex;justify-content:space-between;align-items:center}.tag{background:#ffffff25;border-radius:30px;padding:7px 11px;font-size:12px}
+h1{font-size:25px;margin:23px 0 7px}header p{font-size:13px;color:#e4efff;margin:0}
+main{max-width:760px;margin:auto;padding:16px 14px 92px}
+.search{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 13px;display:flex;align-items:center}
+.search input{width:100%;border:0;outline:0;padding:15px;font-size:15px}
+.rowtitle{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}.rowtitle h2{font-size:18px;margin:0}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;box-shadow:0 3px 12px #1b31500a}
+.card:active{transform:scale(.985)}.ico{font-size:25px}.card h3{font-size:14px;margin:8px 0 5px}.card p{font-size:11px;color:var(--muted);margin:0;line-height:1.6}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;line-height:1.8}.panel.show{display:block}
+button{font-family:inherit;cursor:pointer}.back,.secondary{border:0;background:#eaf1ff;color:var(--b);padding:9px 13px;border-radius:10px;font-weight:bold}
+.primary{border:0;background:var(--b);color:white;padding:10px 14px;border-radius:10px;margin-top:8px}
+.task{display:flex;gap:9px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:18px;height:18px;margin-top:3px;accent-color:var(--green)}
+.task small{display:block;color:var(--muted);font-size:11px}
+.progress{height:9px;background:#e8edf5;border-radius:20px;overflow:hidden;margin:9px 0}.bar{height:100%;background:var(--green);width:0%}
+.notice{background:#f5f8fd;padding:11px;border-radius:11px;color:#5d687a;font-size:12px;margin-top:12px}
+.stat{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);padding:13px;border-radius:14px;margin-top:10px}
+input[type=text]{padding:10px;border:1px solid var(--line);border-radius:10px;font-family:inherit;width:100%}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px;padding:8px}
+nav button{border:0;background:transparent;color:var(--muted);padding:9px 14px;border-radius:11px;font-size:12px}nav button.active{background:#eaf1ff;color:var(--b);font-weight:bold}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><div class="head"><strong>🎓 MORTET MORTET BAC2027</strong><span class="tag">علوم تجريبية</span></div><h1>طريقك نحو البكالوريا</h1><p>دروسك • مراجعتك • تقدمك في مكان واحد</p></header>
+<main>
+<div class="search">🔎 <input id="search" placeholder="ابحث عن مادة..." oninput="filterSubjects()"></div>
+<div id="home">
+ <div class="rowtitle"><h2>المواد الدراسية</h2><span class="muted">9 مواد</span></div>
+ <div class="grid" id="subjects"></div>
+ <div class="rowtitle"><h2>أدوات المراجعة</h2></div>
+ <div class="grid">
+  <div class="card" onclick="openPage('plan')"><div class="ico">🗓️</div><h3>خطة المراجعة</h3><p>ضع أهدافك اليومية</p></div>
+  <div class="card" onclick="openPage('progress')"><div class="ico">📊</div><h3>تقدمي الدراسي</h3><p>تابع إنجازك</p></div>
+  <div class="card" onclick="openPage('quiz')"><div class="ico">🧠</div><h3>اختبار تجريبي</h3><p>سؤال قصير للتجربة</p></div>
+  <div class="card" onclick="openPage('about')"><div class="ico">ℹ️</div><h3>حول التطبيق</h3><p>معلومات النسخة</p></div>
+ </div>
+</div>
+<section id="detail" class="panel"><button class="back" onclick="goHome()">→ الرئيسية</button><h2 id="subjectTitle"></h2><p id="subjectDesc" class="muted"></p><h3>قائمة إنجاز المادة</h3><div id="tasks"></div><div class="notice">ضع علامة عند إكمال كل مهمة. تُحفظ علاماتك على هذا الجهاز.</div></section>
+<section id="plan" class="panel"><button class="back" onclick="goHome()">→ الرئيسية</button><h2>🗓️ خطة المراجعة</h2><p>اكتب هدفك الدراسي لهذا اليوم:</p><input id="goal" type="text" placeholder="مثال: حل تمرينين في الوراثة"><button class="primary" onclick="saveGoal()">حفظ الهدف</button><p id="goalSaved" class="muted"></p><div class="notice">نصيحة: اجعل الهدف محدداً وقابلاً للإنجاز، وخذ استراحة قصيرة بين الحصص.</div></section>
+<section id="progress" class="panel"><button class="back" onclick="goHome()">→ الرئيسية</button><h2>📊 تقدمي الدراسي</h2><div class="stat"><span>المهام المكتملة</span><strong id="doneCount">0</strong></div><div class="stat"><span>إجمالي المهام</span><strong id="allCount">27</strong></div><div class="progress"><div class="bar" id="progressBar"></div></div><p id="progressText" class="muted">0% من المهام مكتملة</p></section>
+<section id="quiz" class="panel"><button class="back" onclick="goHome()">→ الرئيسية</button><h2>🧠 اختبار تجريبي</h2><p><strong>أي عضية خلوية تُعرف بدورها الأساسي في إنتاج الطاقة على شكل ATP؟</strong></p><div id="answers"></div><p id="quizResult" aria-live="polite"></p><button class="secondary" onclick="resetQuiz()">إعادة الاختبار</button><div class="notice">هذا سؤال تجريبي واحد فقط، وليس اختباراً شاملاً أو موضوع بكالوريا رسمياً.</div></section>
+<section id="about" class="panel"><button class="back" onclick="goHome()">→ الرئيسية</button><h2>حول MORTET MORTET BAC2027</h2><p>نسخة أولية لمساعدتك على تنظيم مراجعة بكالوريا الجزائر – شعبة العلوم التجريبية.</p><p class="muted">هذه النسخة لا تتضمن بعد ملفات الدروس أو مواضيع السنوات السابقة. يجب إضافة محتوى موثوق ومطابق للبرنامج قبل اعتمادها للمراجعة.</p></section>
+</main>
+<nav><button class="active" onclick="goHome()">🏠 الرئيسية</button><button onclick="openPage('plan')">🗓️ خطتي</button><button onclick="openPage('progress')">📊 تقدمي</button></nav>
+<script>
+const subjects=[
+['علوم الطبيعة والحياة','🧬','دروس، منهجيات، وتمارين'],['الرياضيات','📐','قواعد وتمارين تطبيقية'],['الفيزياء','⚛️','ملخصات وتطبيقات'],['اللغة العربية','📖','نصوص وقواعد'],['الفلسفة','💭','مقالات ومنهجيات'],['اللغة الإنجليزية','🇬🇧','قواعد ومفردات'],['اللغة الفرنسية','🇫🇷','فهم وإنتاج كتابي'],['التاريخ والجغرافيا','🌍','مصطلحات وشخصيات وخرائط'],['التربية الإسلامية','☪️','دروس ومراجعة']];
+let current='';
+const $=id=>document.getElementById(id);
+function renderSubjects(){ $('subjects').innerHTML=subjects.map((s,i)=>`<div class="card" data-name="${s[0]}" onclick="openSubject(${i})"><div class="ico">${s[1]}</div><h3>${s[0]}</h3><p>${s[2]}</p></div>`).join('');}
+function filterSubjects(){let q=$('search').value.trim();document.querySelectorAll('#subjects .card').forEach(c=>c.style.display=c.dataset.name.includes(q)?'block':'none')}
+function hidePanels(){['detail','plan','progress','quiz','about'].forEach(x=>$(x).classList.remove('show'));$('home').style.display='none'}
+function goHome(){['detail','plan','progress','quiz','about'].forEach(x=>$(x).classList.remove('show'));$('home').style.display='block';window.scrollTo(0,0)}
+function openSubject(i){hidePanels();current=subjects[i][0];$('subjectTitle').textContent=subjects[i][1]+' '+current;$('subjectDesc').textContent=subjects[i][2];$('tasks').innerHTML=['مراجعة الدرس وفهم الأفكار الأساسية','كتابة ملخص قصير','حل تمارين تطبيقية','تصحيح الأخطاء وتدوينها'].map((t,j)=>{let k='task_'+current+'_'+j;return `<label class="task"><input type="checkbox" data-key="${k}" onchange="saveTask(this)" ${localStorage.getItem(k)==='1'?'checked':''}><span>${t}<small>مهمة ${j+1}</small></span></label>`}).join('');$('detail').classList.add('show');window.scrollTo(0,0)}
+function saveTask(el){localStorage.setItem(el.dataset.key,el.checked?'1':'0')}
+function openPage(p){hidePanels();$(p).classList.add('show');if(p==='progress')updateProgress();if(p==='plan')$('goalSaved').textContent=localStorage.getItem('bac_goal')||'';window.scrollTo(0,0)}
+function saveGoal(){let v=$('goal').value.trim();if(v){localStorage.setItem('bac_goal','هدفك المحفوظ: '+v);$('goalSaved').textContent='تم حفظ هدفك على هذا الجهاز.';$('goal').value=''}}
+function updateProgress(){let keys=[];subjects.forEach(s=>{for(let i=0;i<4;i++)keys.push('task_'+s[0]+'_'+i)});let done=keys.filter(k=>localStorage.getItem(k)==='1').length;let pct=Math.round(done/keys.length*100);$('doneCount').textContent=done;$('allCount').textContent=keys.length;$('progressBar').style.width=pct+'%';$('progressText').textContent=pct+'% من المهام مكتملة'}
+function resetQuiz(){ $('answers').innerHTML=['النواة','الميتوكوندريا','جهاز غولجي','الريبوسومات'].map((a,i)=>`<div class="task"><button class="secondary" onclick="answer(${i})">${a}</button></div>`).join('');$('quizResult').textContent=''}
+function answer(i){$('quizResult').textContent=i===1?'أحسنت! الإجابة الصحيحة: الميتوكوندريا.':'ليست هذه الإجابة. حاول مرة أخرى.'}
+renderSubjects();resetQuiz();
+</script></body></html>
